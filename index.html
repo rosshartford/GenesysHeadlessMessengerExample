@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Genesys Headless Messenger</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <script src="config.js"></script>
+  <script src="transportDebug.js"></script>
+
+  <!--
+    REQUIRED:
+    Paste your Genesys Messenger deployment snippet here.
+
+    In Genesys Cloud, configure the Messenger Configuration so the
+    standard Messenger UI is disabled/hidden. This sample supplies its
+    own user interface and uses the Genesys Messenger JavaScript SDK
+    underneath.
+  -->
+</head>
+<body>
+  <main class="page">
+    <section class="intro">
+      <span class="eyebrow">Genesys Cloud</span>
+      <h1>Headless Messenger</h1>
+      <p>
+        Plain JavaScript reference implementation. Your site owns the chat UI;
+        Genesys Messenger handles the messaging connection, routing, bot/agent
+        delivery, and conversation state.
+      </p>
+    </section>
+
+    <section id="chatShell" class="chat-shell chat-shell--hidden" aria-label="Customer support chat">
+      <header class="chat-header">
+        <div>
+          <strong>Customer Support</strong>
+          <span id="connectionStatus">Connecting…</span>
+        </div>
+
+        <div class="chat-header-actions">
+          <button id="clearButton" class="secondary-button" type="button" disabled>
+            Clear
+          </button>
+          <button id="closeChatButton" class="icon-button" type="button" aria-label="Close chat">
+            ×
+          </button>
+        </div>
+      </header>
+
+      <section id="messages" class="messages" aria-live="polite">
+        <div id="typingIndicator" class="typing" hidden>
+          Agent is typing…
+        </div>
+      </section>
+
+      <div id="errorBanner" class="error-banner" hidden></div>
+
+      <div id="clearConfirm" class="clear-confirm" hidden>
+        <div>
+          <strong>End this conversation?</strong>
+          <span>This will disconnect and clear the current messaging session.</span>
+        </div>
+
+        <div class="clear-confirm-actions">
+          <button id="cancelClearButton" class="secondary-button" type="button">
+            Cancel
+          </button>
+          <button id="confirmClearButton" class="danger-button" type="button">
+            Clear conversation
+          </button>
+        </div>
+      </div>
+
+      <form id="composer" class="composer">
+        <input
+          id="fileInput"
+          type="file"
+          hidden
+          aria-hidden="true"
+        />
+
+        <button
+          id="attachButton"
+          class="attach-button"
+          type="button"
+          aria-label="Attach a file"
+          title="Attach a file"
+          disabled
+        >
+          <span aria-hidden="true">📎</span>
+        </button>
+
+        <textarea
+          id="messageInput"
+          aria-label="Message"
+          placeholder="Type a message…"
+          rows="1"
+          disabled
+        ></textarea>
+
+        <button id="sendButton" type="submit" disabled>
+          Send
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <div
+    id="chatLauncherToast"
+    class="chat-launcher-toast"
+    role="status"
+    aria-live="polite"
+    hidden
+  ></div>
+
+  <button
+    id="chatLauncher"
+    class="chat-launcher"
+    hidden
+    type="button"
+    aria-label="Open customer support chat"
+    aria-controls="chatShell"
+    aria-expanded="false"
+  >
+    <span class="chat-launcher-icon" aria-hidden="true">💬</span>
+  </button>
+
+  <script src="debugPanel.js"></script>
+  <script src="genesysMessenger.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
